@@ -25,7 +25,7 @@ if [[ "$(uname)" == "Darwin" ]]; then
     INSTALLER_PACKAGES+=(coreutils)
 fi
 
-mamba install --yes \
+mamba install --yes --freeze-installed \
     --channel "${MINIFORGE_CHANNEL_NAME}" --override-channels \
     "${INSTALLER_PACKAGES[@]}"
 
