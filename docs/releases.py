@@ -25,16 +25,21 @@ ENV = jinja2.Environment(loader=jinja2.FileSystemLoader([HERE / "templates"]))
 def get_releases() -> list[dict[str, Any]]:
     """Use the GitHub API to fetch release information."""
     s = requests_cache.CachedSession(str(BUILD / "cache"))
+    headers = {}
     token = os.environ.get("GITHUB_TOKEN")
     if token:
-        s.headers["Authorization"] = f"Bearer {token}"
+        headers["Authorization"] = f"Bearer {token}"
     releases = []
     url = BASE_URL
     while url:
-        response = s.get(url)
+        response = s.get(url, headers=headers)
+        if not response.ok:
+            raise RuntimeError(
+                f"GitHub API returned {response.status_code}: {response.text[:500]}"
+            )
         payload = response.json()
         if not isinstance(payload, list):
-            raise RuntimeError(
+            raise TypeError(
                 f"Unexpected GitHub API response {response.status_code}: {payload}"
             )
         releases += payload
