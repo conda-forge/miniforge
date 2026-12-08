@@ -20,12 +20,14 @@ INSTALLER_PACKAGES=(
     "constructor>=3.17.1"
     "conda-standalone>=26.9.3"
 )
+FREEZE_INSTALL_ARGS=()
 
 if [[ "$(uname)" == "Darwin" ]]; then
     INSTALLER_PACKAGES+=(coreutils)
+    FREEZE_INSTALL_ARGS+=(--freeze-installed)
 fi
 
-mamba install --yes --freeze-installed \
+mamba install --yes "${FREEZE_INSTALL_ARGS[@]}" \
     --channel "${MINIFORGE_CHANNEL_NAME}" --override-channels \
     "${INSTALLER_PACKAGES[@]}"
 
