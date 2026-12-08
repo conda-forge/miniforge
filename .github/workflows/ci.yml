@@ -24,6 +24,12 @@ jobs:
             OS_NAME: "Windows"
             TEST_OFFLINE: true
 
+          - os: windows-11-arm
+            ARCH: arm64
+            TARGET_PLATFORM: win-arm64
+            OS_NAME: "Windows"
+            TEST_OFFLINE: true
+
           - os: macos-latest
             ARCH: arm64
             TARGET_PLATFORM: osx-arm64
@@ -113,3 +119,11 @@ jobs:
           fi
           gh release view "$TAG" --json assets --jq '.assets[].name'
           gh release edit "$TAG" --prerelease=false --latest
+
+  docs:
+    name: Publish release docs
+    needs: mark-latest
+    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/')
+    permissions:
+      contents: write
+    uses: ./.github/workflows/docs.yml

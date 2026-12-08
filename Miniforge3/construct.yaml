@@ -39,8 +39,8 @@ user_requested_specs:
   - certifi >=2026.10.19
   - ca-certificates >=2026.10.19
   - pip >=26.2.2
-  # Omit conda-libmamba-solver and conda-auth so that conda is free to remove them later
-  - miniforge_console_shortcut 1.*  # [win]
+  # Omit conda-libmamba-solver and conda-auth so that conda is free to remove it later
+  - miniforge_console_shortcut 3.*  # [win]
 
 specs:
   - python 3.14.*
@@ -49,7 +49,7 @@ specs:
   - conda-libmamba-solver {{ conda_libmamba_solver_version }}
   - conda-auth
   - pip >=26.2.2
-  - miniforge_console_shortcut 1.*  # [win]
+  - miniforge_console_shortcut 3.*  # [win]
   - certifi >=2026.10.19
   - ca-certificates >=2026.10.19
 
