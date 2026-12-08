@@ -20,6 +20,8 @@ INSTALLER_PACKAGES=(
     "constructor>=3.17.1"
     "conda-standalone>=26.9.3"
 )
+# macOS runners hit a libmamba cache error ("Cannot find a valid extracted
+# directory cache") when this install updates the base environment, so freeze it.
 FREEZE_INSTALL_ARGS=()
 
 if [[ "$(uname)" == "Darwin" ]]; then
