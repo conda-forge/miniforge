@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import datetime
+import os
 import sys
 from pathlib import Path
 from typing import Any
@@ -24,11 +25,24 @@ ENV = jinja2.Environment(loader=jinja2.FileSystemLoader([HERE / "templates"]))
 def get_releases() -> list[dict[str, Any]]:
     """Use the GitHub API to fetch release information."""
     s = requests_cache.CachedSession(str(BUILD / "cache"))
+    headers = {}
+    token = os.environ.get("GITHUB_TOKEN")
+    if token:
+        headers["Authorization"] = f"Bearer {token}"
     releases = []
     url = BASE_URL
     while url:
-        response = s.get(url)
-        releases += response.json()
+        response = s.get(url, headers=headers)
+        if not response.ok:
+            raise RuntimeError(
+                f"GitHub API returned {response.status_code}: {response.text[:500]}"
+            )
+        payload = response.json()
+        if not isinstance(payload, list):
+            raise TypeError(
+                f"Unexpected GitHub API response {response.status_code}: {payload}"
+            )
+        releases += payload
         url = response.links.get("next", {}).get("url")
 
     new_releases = []
