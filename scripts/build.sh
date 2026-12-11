@@ -17,7 +17,7 @@ INSTALLER_PACKAGES=(
     jinja2
     curl
     libarchive
-    "constructor>=3.17.1"
+    "constructor>=3.18.0"
     "conda-standalone>=26.9.3"
 )
 # macOS runners hit a libmamba cache error ("Cannot find a valid extracted
